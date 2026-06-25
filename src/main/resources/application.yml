@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: spring-ai-support-bot
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/vector_db
+    username: spring_user
+    password: spring_password
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: qwen2.5:1.5b
+      embedding:
+        options:
+          model: nomic-embed-text
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 768
+        initialize-schema: true
